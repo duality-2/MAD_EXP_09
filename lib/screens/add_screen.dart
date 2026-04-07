@@ -16,11 +16,13 @@ class _AddScreenState extends State<AddScreen> {
 
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
+      final idStr = DateTime.now().millisecondsSinceEpoch.toString();
       final newDest = Destination(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        id: idStr,
         name: _nameController.text,
         country: _countryController.text,
         description: _descriptionController.text,
+        imageUrl: 'https://picsum.photos/seed/$idStr/600/400',
       );
       Navigator.pop(context, newDest);
     }
